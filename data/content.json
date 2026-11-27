@@ -1,0 +1,42 @@
+[
+  {
+    "title": "VLOOKUP returns wrong prices",
+    "bad": "=VLOOKUP(A2,Prices!A:B,2)",
+    "bad_result": "wrong price on unsorted data",
+    "fix": "=VLOOKUP(A2,Prices!A:B,2,FALSE)",
+    "fix_result": "exact match, or use XLOOKUP",
+    "why": "Leaving out the last argument means approximate match. It only works on a sorted list, otherwise it quietly returns the wrong row."
+  },
+  {
+    "title": "A tax rate typed inside formulas",
+    "bad": "=B2*0.14",
+    "bad_result": "change the rate = edit every cell",
+    "fix": "=B2*$F$1",
+    "fix_result": "one input cell, 1 change",
+    "why": "Numbers buried in formulas are invisible. Put the rate in a labelled cell and point to it with an absolute reference."
+  },
+  {
+    "title": "Merged cells break sorting",
+    "bad": "Merge & Center on headers",
+    "bad_result": "sort and filter fail",
+    "fix": "Center Across Selection",
+    "fix_result": "looks the same, sorts fine",
+    "why": "Merged cells make ranges uneven, so Excel refuses to sort, filter or build a clean pivot from them."
+  },
+  {
+    "title": "Numbers stored as text",
+    "bad": "'1500  (left-aligned)",
+    "bad_result": "SUM returns 0",
+    "fix": "=VALUE(A2)  or Text to Columns",
+    "fix_result": "real numbers, SUM works",
+    "why": "A leading apostrophe or imported text turns numbers into labels. Left-aligned numbers are the warning sign."
+  },
+  {
+    "title": "Dragging a formula shifts the total",
+    "bad": "=B2/B10",
+    "bad_result": "B11, B12 point at empty cells",
+    "fix": "=B2/$B$10",
+    "fix_result": "total cell stays locked",
+    "why": "References are relative by default. Press F4 to add the dollar signs and lock the cell you do not want to move."
+  }
+]
